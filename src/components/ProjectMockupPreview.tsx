@@ -14,10 +14,10 @@ export const ProjectMockupPreview: React.FC<ProjectMockupPreviewProps> = ({ proj
       <div className="relative w-full aspect-[4/3] overflow-hidden bg-slate-100 border-b border-slate-200">
         <img
           src={project.imagePath}
-          alt={project.title}
+          alt={`Náhled webu ${project.title}`}
           referrerPolicy="no-referrer"
           onError={() => setImgFailed(true)}
-          className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+          className="w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]"
         />
       </div>
     );

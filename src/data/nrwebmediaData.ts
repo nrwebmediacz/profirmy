@@ -1,9 +1,14 @@
 import heroStudioWorkspaceImg from '../assets/images/hero_studio_workspace_1797283890205.jpg';
-import previewRealEstateImg from '../assets/images/preview_real_estate_1797283889243.jpg';
-import previewAccountingImg from '../assets/images/preview_accounting_editorial_1797283890658.jpg';
-import previewGastroImg from '../assets/images/preview_gastro_systems_1797283890843.jpg';
-import previewGamesImg from '../assets/images/preview_corporate_games_1797283893436.jpg';
-import previewWellnessImg from '../assets/images/preview_wellness_eshop_1797283891394.jpg';
+import screenshotPornerReality from '../assets/screenshots/porner-reality.jpg';
+import screenshotRezidenceParkova from '../assets/screenshots/rezidence-parkova.jpg';
+import screenshotMonikaPornerova from '../assets/screenshots/monika-pornerova.jpg';
+import screenshotEkonomickyKompas from '../assets/screenshots/ekonomicky-kompas.jpg';
+import screenshotFuzeAkademie from '../assets/screenshots/fuze-akademie.jpg';
+import screenshotFuzedyHra from '../assets/screenshots/fuzedy-hra.jpg';
+import screenshotPizzaPastaCaffeQr from '../assets/screenshots/pizzapastacaffe-qr.jpg';
+import screenshotPizzaWishlist from '../assets/screenshots/pizza-wishlist.jpg';
+import screenshotMasazeLadvi from '../assets/screenshots/masaze-ladvi.jpg';
+import screenshotDiscoShoptet from '../assets/screenshots/disco-shoptet.jpg';
 
 export type ProjectCategory =
   | 'all'
@@ -226,7 +231,7 @@ export const PROJECTS: ProjectItem[] = [
       'Rychlý kontaktní formulář a přímé napojení na makléře',
     ],
     outcome: 'Jasná prezentace 10 let praxe a profesionální sběr náborových poptávek',
-    imagePath: previewRealEstateImg,
+    imagePath: screenshotPornerReality,
     mockupType: 'photo_realestate',
   },
   {
@@ -248,6 +253,7 @@ export const PROJECTS: ProjectItem[] = [
       'Hypoteční kalkulačka a online rezervační formulář',
     ],
     outcome: 'Okamžitý přehled volných bytů a předkvalifikované poptávky zájemců',
+    imagePath: screenshotRezidenceParkova,
     mockupType: 'ui_rezidence',
   },
   {
@@ -269,7 +275,7 @@ export const PROJECTS: ProjectItem[] = [
       'Strukturovaný formulář nezávazné poptávky',
     ],
     outcome: 'Úspora času při úvodních konzultacích díky předvyplněným kalkulacím',
-    imagePath: previewAccountingImg,
+    imagePath: screenshotMonikaPornerova,
     mockupType: 'photo_accounting',
   },
   {
@@ -291,6 +297,7 @@ export const PROJECTS: ProjectItem[] = [
       'Integrovaná analýza návštěvnosti a realitní inzerce',
     ],
     outcome: 'Nezávislá správa redakčního obsahu s trvale aktuálními vazbami článků',
+    imagePath: screenshotEkonomickyKompas,
     mockupType: 'ui_kompas',
   },
   {
@@ -312,6 +319,7 @@ export const PROJECTS: ProjectItem[] = [
       'Mobilní PWA režim dostupný personálu přímo na směně',
     ],
     outcome: 'Rychlejší zaučení nových kolegů bez nutnosti tištěných šanonů',
+    imagePath: screenshotFuzeAkademie,
     mockupType: 'ui_fuze_academy',
   },
   {
@@ -333,7 +341,7 @@ export const PROJECTS: ProjectItem[] = [
       'Sdílitelný prvek pro nábor, věrnostní program i sociální sítě',
     ],
     outcome: 'Hravé zapojení týmu i zákazníků a přirozené šíření značky',
-    imagePath: previewGamesImg,
+    imagePath: screenshotFuzedyHra,
     mockupType: 'photo_game',
   },
   {
@@ -355,7 +363,7 @@ export const PROJECTS: ProjectItem[] = [
       'Přepínání jazyků a přehledné zobrazení cen v CZK i EUR',
     ],
     outcome: 'Až o 30 % vyšší tržby díky vizuální prezentaci chodů',
-    imagePath: previewGastroImg,
+    imagePath: screenshotPizzaPastaCaffeQr,
     mockupType: 'photo_gastro',
   },
   {
@@ -377,6 +385,7 @@ export const PROJECTS: ProjectItem[] = [
       'Rychlá navigace mezi kategoriemi v tmavém restauračním designu',
     ],
     outcome: 'Rychlejší obsluha zahraničních turistů bez jazykových nedorozumění',
+    imagePath: screenshotPizzaWishlist,
     mockupType: 'ui_pizza_wishlist',
   },
   {
@@ -399,7 +408,7 @@ export const PROJECTS: ProjectItem[] = [
       'Sekce článků, referencí klientů a přímých kontaktů',
     ],
     outcome: 'Snadné objednání z mobilu a jasné představení 16leté praxe studia',
-    imagePath: previewWellnessImg,
+    imagePath: screenshotMasazeLadvi,
     mockupType: 'photo_wellness',
   },
   {
@@ -421,6 +430,7 @@ export const PROJECTS: ProjectItem[] = [
       'Přehledná prezentace kategorií, novinek a značek',
     ],
     outcome: 'Funkční prodejní kanál spojující produkty, poradenství a školení',
+    imagePath: screenshotDiscoShoptet,
     mockupType: 'ui_disco_eshop',
   },
 ];
