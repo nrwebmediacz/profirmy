@@ -1,0 +1,6 @@
+{
+  "name": "NR WEB MEDIA — Weby, formuláře, školení a firemní hry na míru",
+  "description": "Tvorba moderních webových stránek, profesionálních formulářů, školicích systémů a firemních her na klíč pro realitní makléře, účetní, developery a firmy.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
