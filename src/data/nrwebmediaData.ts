@@ -1,3 +1,10 @@
+import heroStudioWorkspaceImg from '../assets/images/hero_studio_workspace_1797283890205.jpg';
+import previewRealEstateImg from '../assets/images/preview_real_estate_1797283889243.jpg';
+import previewAccountingImg from '../assets/images/preview_accounting_editorial_1797283890658.jpg';
+import previewGastroImg from '../assets/images/preview_gastro_systems_1797283890843.jpg';
+import previewGamesImg from '../assets/images/preview_corporate_games_1797283893436.jpg';
+import previewWellnessImg from '../assets/images/preview_wellness_eshop_1797283891394.jpg';
+
 export type ProjectCategory =
   | 'all'
   | 'reality'
@@ -81,7 +88,7 @@ export const STUDIO_CONTACT = {
   sourceSiteUrl: 'https://nrwebmedia.cz/',
 };
 
-export const HERO_IMAGE = '/src/assets/images/hero_studio_workspace_1797283890205.jpg';
+export const HERO_IMAGE = heroStudioWorkspaceImg;
 
 export const SERVICES_LIST: ServiceItem[] = [
   {
@@ -219,7 +226,7 @@ export const PROJECTS: ProjectItem[] = [
       'Rychlý kontaktní formulář a přímé napojení na makléře',
     ],
     outcome: 'Jasná prezentace 10 let praxe a profesionální sběr náborových poptávek',
-    imagePath: '/src/assets/images/preview_real_estate_1797283889243.jpg',
+    imagePath: previewRealEstateImg,
     mockupType: 'photo_realestate',
   },
   {
@@ -262,7 +269,7 @@ export const PROJECTS: ProjectItem[] = [
       'Strukturovaný formulář nezávazné poptávky',
     ],
     outcome: 'Úspora času při úvodních konzultacích díky předvyplněným kalkulacím',
-    imagePath: '/src/assets/images/preview_accounting_editorial_1797283890658.jpg',
+    imagePath: previewAccountingImg,
     mockupType: 'photo_accounting',
   },
   {
@@ -326,7 +333,7 @@ export const PROJECTS: ProjectItem[] = [
       'Sdílitelný prvek pro nábor, věrnostní program i sociální sítě',
     ],
     outcome: 'Hravé zapojení týmu i zákazníků a přirozené šíření značky',
-    imagePath: '/src/assets/images/preview_corporate_games_1797283893436.jpg',
+    imagePath: previewGamesImg,
     mockupType: 'photo_game',
   },
   {
@@ -348,7 +355,7 @@ export const PROJECTS: ProjectItem[] = [
       'Přepínání jazyků a přehledné zobrazení cen v CZK i EUR',
     ],
     outcome: 'Až o 30 % vyšší tržby díky vizuální prezentaci chodů',
-    imagePath: '/src/assets/images/preview_gastro_systems_1797283890843.jpg',
+    imagePath: previewGastroImg,
     mockupType: 'photo_gastro',
   },
   {
@@ -392,7 +399,7 @@ export const PROJECTS: ProjectItem[] = [
       'Sekce článků, referencí klientů a přímých kontaktů',
     ],
     outcome: 'Snadné objednání z mobilu a jasné představení 16leté praxe studia',
-    imagePath: '/src/assets/images/preview_wellness_eshop_1797283891394.jpg',
+    imagePath: previewWellnessImg,
     mockupType: 'photo_wellness',
   },
   {
