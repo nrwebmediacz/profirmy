@@ -15,12 +15,26 @@ const CONSULTATION_TOPICS = [
   'Správa sociálních sítí a koučink',
 ];
 
-const UPCOMING_DAYS = [
-  { id: 'ut-15', label: 'Út 15. 12.' },
-  { id: 'st-16', label: 'St 16. 12.' },
-  { id: 'ct-17', label: 'Čt 17. 12.' },
-  { id: 'pa-18', label: 'Pá 18. 12.' },
-];
+const CZECH_WEEKDAYS = ['Ne', 'Po', 'Út', 'St', 'Čt', 'Pá', 'So'];
+
+function getLocalDateKey(date: Date): string {
+  return `${date.getFullYear()}-${date.getMonth() + 1}-${date.getDate()}`;
+}
+
+function getUpcomingDays(count: number): { id: string; label: string }[] {
+  const base = new Date();
+  base.setHours(0, 0, 0, 0);
+
+  return Array.from({ length: count }, (_, idx) => {
+    const day = new Date(base);
+    day.setDate(base.getDate() + idx + 1);
+    const weekday = CZECH_WEEKDAYS[day.getDay()];
+    return {
+      id: getLocalDateKey(day),
+      label: `${weekday} ${day.getDate()}. ${day.getMonth() + 1}.`,
+    };
+  });
+}
 
 const TIME_SLOTS = ['09:30', '11:00', '14:00', '16:30'];
 
@@ -58,9 +72,26 @@ export const BookingAndContactSection: React.FC<BookingAndContactSectionProps> =
   const [activeMode, setActiveMode] = useState<'booking' | 'contact'>('booking');
 
   // Consultation booking state
+  const [todayKey, setTodayKey] = useState<string>(() => getLocalDateKey(new Date()));
+  const upcomingDays = useMemo(() => getUpcomingDays(4), [todayKey]);
+
   const [topic, setTopic] = useState<string>(CONSULTATION_TOPICS[0]);
-  const [selectedDay, setSelectedDay] = useState<string>(UPCOMING_DAYS[0].label);
+  const [selectedDay, setSelectedDay] = useState<string>(() => getUpcomingDays(4)[0].label);
   const [selectedTime, setSelectedTime] = useState<string>(TIME_SLOTS[1]);
+
+  useEffect(() => {
+    const interval = window.setInterval(() => {
+      const nextKey = getLocalDateKey(new Date());
+      setTodayKey((prev) => (prev === nextKey ? prev : nextKey));
+    }, 60_000);
+    return () => window.clearInterval(interval);
+  }, []);
+
+  useEffect(() => {
+    if (!upcomingDays.some((d) => d.label === selectedDay)) {
+      setSelectedDay(upcomingDays[0].label);
+    }
+  }, [upcomingDays, selectedDay]);
   const [bookingName, setBookingName] = useState<string>('');
   const [bookingEmail, setBookingEmail] = useState<string>('');
   const [bookingPhone, setBookingPhone] = useState<string>('');
@@ -364,7 +395,7 @@ export const BookingAndContactSection: React.FC<BookingAndContactSectionProps> =
                     <div className="min-w-0">
                       <p className="text-xs font-medium text-slate-600 mb-1.5">Vyberte den</p>
                       <div className="grid grid-cols-2 gap-2">
-                        {UPCOMING_DAYS.map((day) => (
+                        {upcomingDays.map((day) => (
                           <button
                             key={day.id}
                             type="button"
