@@ -251,7 +251,7 @@ export const PricingAndCalculatorSection: React.FC<PricingAndCalculatorSectionPr
                   </p>
                 )}
                 <p className="text-sm text-slate-600 mt-3 leading-relaxed">
-                  Přesnou kalkulaci připravím po krátké úvodní konzultaci podle vašich podkladů a
+                  Přesnou kalkulaci připravíme po krátké úvodní konzultaci podle vašich podkladů a
                   požadovaných integrací.
                 </p>
               </div>

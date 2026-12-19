@@ -158,12 +158,12 @@ export const PROFESSION_FOCUSES: ProfessionFocus[] = [
     label: 'Realitní makléři',
     headline: 'Osobní značka makléře, katalog nemovitostí a sběr náborových kontaktů',
     summary:
-      'Pro realitní makléře stavím weby, které vzbuzují okamžitou důvěru u prodávajících i kupujících. Obsahují přehled prodaných i aktivních zakázek, ověřené reference a formulář pro odhad ceny nemovitosti.',
+      'Pro realitní makléře stavíme weby, které vzbuzují okamžitou důvěru u prodávajících i kupujících. Obsahují přehled prodaných i aktivních zakázek, ověřené reference a formulář pro odhad ceny nemovitosti.',
     deliverables: [
       'Individuální prezentace makléře a získaných ocenění',
       'Interaktivní nabídka bytů a domů s filtrací stavů (Aktivní / Rezervováno / Prodáno)',
       'Poptávkový formulář pro odhad nemovitosti s okamžitým e-mailem',
-      'Redakční správa zakázek bez nutnosti programátora',
+      'Redakční správa zakázek bez nutnosti zásahu našich programátorů',
     ],
     linkedProjectIds: ['porner-reality', 'rezidence-parkova'],
   },
@@ -172,7 +172,7 @@ export const PROFESSION_FOCUSES: ProfessionFocus[] = [
     label: 'Účetní a poradci',
     headline: 'Přehledný ceník účetnictví a chytré kalkulačky, které předkvalifikují klienta',
     summary:
-      'Klienti účetních kanceláří chtějí předem tušit cenu za doklad, mzdu nebo daňové přiznání. Vytvořím vám web s interaktivní kalkulačkou pro s.r.o. i OSVČ, která rovnou pošle strukturovanou poptávku.',
+      'Klienti účetních kanceláří chtějí předem tušit cenu za doklad, mzdu nebo daňové přiznání. Vytvoříme vám web s interaktivní kalkulačkou pro s.r.o. i OSVČ, která rovnou pošle strukturovanou poptávku.',
     deliverables: [
       'Interaktivní kalkulačka měsíčního paušálu podle počtu dokladů a zaměstnanců',
       'Jasné rozdělení služeb pro OSVČ, s.r.o. a mzdovou agendu',
@@ -186,7 +186,7 @@ export const PROFESSION_FOCUSES: ProfessionFocus[] = [
     label: 'Developeři',
     headline: 'Interaktivní ceníky bytů, půdorysy podlaží a hypoteční kalkulačka na jednom místě',
     summary:
-      'Developerský projekt potřebuje prodat byty ještě před kolaudací. Připravím přehlednou prezentaci budovy po podlažích, detailní karty bytů s výměrami a přímou online rezervací prohlídky.',
+      'Developerský projekt potřebuje prodat byty ještě před kolaudací. Připravíme přehlednou prezentaci budovy po podlažích, detailní karty bytů s výměrami a přímou online rezervací prohlídky.',
     deliverables: [
       'Interaktivní výběr jednotek po podlažích s tabulkou výměr a cen',
       'Integrovaná hypoteční kalkulačka pro rychlý výpočet splátky',
@@ -200,7 +200,7 @@ export const PROFESSION_FOCUSES: ProfessionFocus[] = [
     label: 'Firmy, gastro a služby',
     headline: 'Školicí akademie, QR menu, objednávky i zábavné firemní minihry na klíč',
     summary:
-      'Od restaurací a masérských studií po e-shopy. Pomáhám firmám zrychlit zaškolení nováčků pomocí testů, zvýšit tržby vizuálním QR menu nebo zaujmout zákazníky jednoduchou firemní hrou.',
+      'Od restaurací a masérských studií po e-shopy. Pomáháme firmám zrychlit zaškolení nováčků pomocí testů, zvýšit tržby vizuálním QR menu nebo zaujmout zákazníky jednoduchou firemní hrou.',
     deliverables: [
       'Školicí systém s testy A/B/C pro znalost menu, produktů a postupů',
       'Firemní hra na klíč jako zaměstnanecký benefit nebo kampaň pro klienty',
@@ -439,7 +439,7 @@ export const TESTIMONIALS: TestimonialItem[] = [
   {
     id: 't-ondrej',
     quote:
-      'Potřeboval jsem osobní makléřský web a k tomu samostatnou interaktivní prezentaci pro Rezidenci Parková, kde si zájemci sami projdou podlaží a spočítají hypotéku. Spolupráce byla rychlá, bez zbytečných řečí a klienti dnes chodí na prohlídky už s konkrétně vybraným bytem.',
+      'Potřeboval jsem osobní makléřský web a k tomu samostatnou interaktivní prezentaci pro Rezidenci Parková, kde si zájemci sami projdou podlaží a spočítají hypotéku. Spolupráce s týmem byla rychlá, bez zbytečných řečí a klienti dnes chodí na prohlídky už s konkrétně vybraným bytem.',
     author: 'Ondřej Porner',
     role: 'Realitní makléř',
     organization: 'RE/MAX G8 Reality / Porner Reality',
@@ -619,78 +619,6 @@ export const DEMO_GAME_QUESTIONS: MiniGameQuestion[] = [
         label: 'C) Jen jako složitá 3D instalace na 2 GB do počítače',
         isCorrect: false,
         feedback: 'Firemní minihra běží ihned v prohlížeči na mobilu i PC bez složité instalace.',
-      },
-    ],
-  },
-];
-
-export interface ClientPortalProfile {
-  code: string;
-  clientName: string;
-  company: string;
-  projectTitle: string;
-  liveUrl: string;
-  currentPhase: string;
-  progressPercent: number;
-  nextConsultation: string;
-  milestones: { title: string; status: 'Hotovo' | 'Probíhá' | 'Plánováno'; date: string }[];
-  guides: { title: string; format: string; summary: string }[];
-}
-
-export const CLIENT_PORTAL_PROFILES: ClientPortalProfile[] = [
-  {
-    code: 'PORNER-2026',
-    clientName: 'Ondřej Porner',
-    company: 'RE/MAX G8 Reality / Rezidence Parková',
-    projectTitle: 'Porner Reality & Katalog bytů Rezidence Parková',
-    liveUrl: 'https://rzounekjan.github.io/rezidence/',
-    currentPhase: 'Provoz a průběžná aktualizace bytových jednotek',
-    progressPercent: 100,
-    nextConsultation: 'Čtvrtek 17. 12. · 10:00 (online kontrola kampaně)',
-    milestones: [
-      { title: 'Osobní web makléře a sekce referencí', status: 'Hotovo', date: 'Dokončeno' },
-      { title: 'Katalog 4 podlaží a hypoteční kalkulačka', status: 'Hotovo', date: 'Dokončeno' },
-      { title: 'Napojení rezervačního formuláře na e-mail', status: 'Hotovo', date: 'Dokončeno' },
-      { title: 'Rozšíření fotogalerie vzorového bytu', status: 'Probíhá', date: 'V realizaci' },
-    ],
-    guides: [
-      {
-        title: 'Metodika: Jak měnit stav bytu (Volný / Rezervováno / Prodáno)',
-        format: 'Průvodce správou',
-        summary: 'Postup aktualizace jednotky a ceny během 2 minut bez zásahu vývojáře.',
-      },
-      {
-        title: 'Checklist pro nové nemovitosti na sociální sítě',
-        format: 'Školení sítí',
-        summary: 'Doporučené formáty fotografií a textů pro Facebook a Instagram makléře.',
-      },
-    ],
-  },
-  {
-    code: 'UCETNI-2026',
-    clientName: 'Monika Pornerová',
-    company: 'Externí účetnictví, mzdy a poradenství',
-    projectTitle: 'Web s účetní a mzdovou kalkulačkou',
-    liveUrl: 'https://rzounekjan.github.io/pornerova/',
-    currentPhase: 'Rozšíření klientského dotazníku pro s.r.o.',
-    progressPercent: 90,
-    nextConsultation: 'Pondělí 21. 12. · 14:30 (úprava sazebníku)',
-    milestones: [
-      { title: 'Návrh struktury služeb pro OSVČ a s.r.o.', status: 'Hotovo', date: 'Dokončeno' },
-      { title: 'Interaktivní kalkulačka dokladů a mezd', status: 'Hotovo', date: 'Dokončeno' },
-      { title: 'Automatické e-maily s rekapitulací poptávky', status: 'Hotovo', date: 'Dokončeno' },
-      { title: 'Aktualizace ceníku pro nadcházející rok', status: 'Plánováno', date: 'Prosinec' },
-    ],
-    guides: [
-      {
-        title: 'Návod: Úprava jednotkových sazeb v ceníku a kalkulačce',
-        format: 'Školicí dokument',
-        summary: 'Přehled položek, které lze upravit před začátkem nového zdaňovacího období.',
-      },
-      {
-        title: 'Práce s příchozími poptávkami v e-mailu',
-        format: 'Procesní tahák',
-        summary: 'Jak rychle roztřídit nové poptávky podle typu subjektu a počtu zaměstnanců.',
       },
     ],
   },

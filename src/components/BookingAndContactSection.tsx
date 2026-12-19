@@ -28,9 +28,24 @@ function buildMailtoHref(subject: string, body: string): string {
   return `mailto:${STUDIO_CONTACT.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
 
-function triggerMailto(href: string): void {
+function buildGmailComposeHref(subject: string, body: string): string {
+  return `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(STUDIO_CONTACT.email)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
+
+function isMobileDevice(): boolean {
+  if (typeof navigator === 'undefined') return false;
+  const ua = navigator.userAgent;
+  const isTouchMac = /Macintosh/i.test(ua) && navigator.maxTouchPoints > 1;
+  return /Android|iPhone|iPad|iPod|Mobile|Opera Mini|IEMobile/i.test(ua) || isTouchMac;
+}
+
+function triggerLink(href: string, openInNewTab: boolean): void {
   const link = document.createElement('a');
   link.href = href;
+  if (openInNewTab) {
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+  }
   link.style.display = 'none';
   document.body.appendChild(link);
   link.click();
@@ -53,6 +68,7 @@ export const BookingAndContactSection: React.FC<BookingAndContactSectionProps> =
   const [bookingConfirmed, setBookingConfirmed] = useState<{
     summary: string;
     mailtoHref: string;
+    gmailHref: string;
     plainText: string;
   } | null>(null);
 
@@ -64,9 +80,11 @@ export const BookingAndContactSection: React.FC<BookingAndContactSectionProps> =
   const [contactError, setContactError] = useState<string>('');
   const [contactConfirmed, setContactConfirmed] = useState<{
     mailtoHref: string;
+    gmailHref: string;
     plainText: string;
   } | null>(null);
   const [copiedKey, setCopiedKey] = useState<'booking' | 'contact' | null>(null);
+  const isMobile = useMemo(() => isMobileDevice(), []);
 
   useEffect(() => {
     if (prefilledNote) {
@@ -78,7 +96,7 @@ export const BookingAndContactSection: React.FC<BookingAndContactSectionProps> =
 
   const validateEmail = (email: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
 
-  const liveContactMailtoHref = useMemo(() => {
+  const liveContactLinks = useMemo(() => {
     const subject = contactName.trim()
       ? `Poptávka webu — ${contactName.trim()}`
       : 'Poptávka webu — NR WEB MEDIA';
@@ -90,7 +108,11 @@ export const BookingAndContactSection: React.FC<BookingAndContactSectionProps> =
       'Zpráva / Poptávka:',
       contactMessage.trim() || 'Dobrý den, mám zájem o spolupráci.',
     ];
-    return buildMailtoHref(subject, bodyLines.join('\n'));
+    const body = bodyLines.join('\n');
+    return {
+      mailtoHref: buildMailtoHref(subject, body),
+      gmailHref: buildGmailComposeHref(subject, body),
+    };
   }, [contactName, contactEmail, contactPhone, contactMessage]);
 
   const handleCopyText = async (text: string, key: 'booking' | 'contact') => {
@@ -126,11 +148,17 @@ export const BookingAndContactSection: React.FC<BookingAndContactSectionProps> =
       `Telefon: ${bookingPhone.trim() || 'neuveden'}`,
     ].join('\n');
     const mailtoHref = buildMailtoHref(subject, plainText);
+    const gmailHref = buildGmailComposeHref(subject, plainText);
 
-    triggerMailto(mailtoHref);
+    if (isMobile) {
+      triggerLink(mailtoHref, false);
+    } else {
+      triggerLink(gmailHref, true);
+    }
     setBookingConfirmed({
       summary: `Termín ${selectedDay} v ${selectedTime} (${topic}) je připraven k odeslání na ${STUDIO_CONTACT.email} pro ${bookingName.trim()}.`,
       mailtoHref,
+      gmailHref,
       plainText,
     });
   };
@@ -146,7 +174,7 @@ export const BookingAndContactSection: React.FC<BookingAndContactSectionProps> =
       return;
     }
     if (!contactMessage.trim()) {
-      setContactError('Napište prosím stručně, s jakým projektem vám mohu pomoci.');
+      setContactError('Napište prosím stručně, s jakým projektem vám můžeme pomoci.');
       return;
     }
     setContactError('');
@@ -161,9 +189,14 @@ export const BookingAndContactSection: React.FC<BookingAndContactSectionProps> =
       contactMessage.trim(),
     ].join('\n');
     const mailtoHref = buildMailtoHref(subject, plainText);
+    const gmailHref = buildGmailComposeHref(subject, plainText);
 
-    triggerMailto(mailtoHref);
-    setContactConfirmed({ mailtoHref, plainText });
+    if (isMobile) {
+      triggerLink(mailtoHref, false);
+    } else {
+      triggerLink(gmailHref, true);
+    }
+    setContactConfirmed({ mailtoHref, gmailHref, plainText });
   };
 
   return (
@@ -177,7 +210,7 @@ export const BookingAndContactSection: React.FC<BookingAndContactSectionProps> =
               Máte zájem o spolupráci nebo chcete probrat svůj nápad?
             </h2>
             <p className="text-base text-slate-300 leading-relaxed">
-              Rezervujte si nezávaznou 20minutovou online či telefonickou konzultaci, nebo mi
+              Rezervujte si nezávaznou 20minutovou online či telefonickou konzultaci, nebo nám
               rovnou pošlete zprávu na e-mail{' '}
               <a
                 href={`mailto:${STUDIO_CONTACT.email}`}
@@ -259,17 +292,31 @@ export const BookingAndContactSection: React.FC<BookingAndContactSectionProps> =
                     <span>Rezervace připravena pro {STUDIO_CONTACT.email}</span>
                   </div>
                   <p className="text-sm text-slate-700 leading-relaxed">
-                    {bookingConfirmed.summary} Pokud se vám e-mailový klient neotevřel automaticky,
-                    použijte tlačítko níže.
+                    {bookingConfirmed.summary}{' '}
+                    {isMobile
+                      ? 'Pokud se vám e-mailová aplikace neotevřela automaticky, použijte tlačítko níže.'
+                      : 'Na počítači jsme vám rovnou otevřeli webový Gmail s předvyplněnou zprávou. Používáte-li jiný e-mail, zvolte druhou možnost nebo text zkopírujte.'}
                   </p>
                   <div className="flex flex-wrap items-center gap-3 pt-1">
                     <a
-                      href={bookingConfirmed.mailtoHref}
+                      href={isMobile ? bookingConfirmed.mailtoHref : bookingConfirmed.gmailHref}
+                      target={isMobile ? undefined : '_blank'}
+                      rel={isMobile ? undefined : 'noopener noreferrer'}
                       className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-semibold text-white bg-blue-700 hover:bg-blue-800 rounded-lg transition-colors"
                     >
                       <Mail className="w-4 h-4 shrink-0" />
-                      <span>Odeslat na {STUDIO_CONTACT.email}</span>
+                      <span>
+                        {isMobile ? `Odeslat na ${STUDIO_CONTACT.email}` : 'Otevřít v Gmailu (web)'}
+                      </span>
                     </a>
+                    {!isMobile && (
+                      <a
+                        href={bookingConfirmed.mailtoHref}
+                        className="inline-flex items-center gap-1.5 px-4 py-2.5 text-sm font-medium text-slate-800 bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors"
+                      >
+                        <span>Jiný e-mailový program</span>
+                      </a>
+                    )}
                     <button
                       type="button"
                       onClick={() => handleCopyText(bookingConfirmed.plainText, 'booking')}
@@ -417,21 +464,40 @@ export const BookingAndContactSection: React.FC<BookingAndContactSectionProps> =
                 <p className="text-sm text-slate-700 leading-relaxed">
                   Zpráva od <strong>{contactName}</strong> ({contactEmail}) je předvyplněná pro{' '}
                   <a
-                    href={contactConfirmed.mailtoHref}
+                    href={isMobile ? contactConfirmed.mailtoHref : contactConfirmed.gmailHref}
+                    target={isMobile ? undefined : '_blank'}
+                    rel={isMobile ? undefined : 'noopener noreferrer'}
                     className="text-blue-700 font-medium underline underline-offset-4"
                   >
                     {STUDIO_CONTACT.email}
                   </a>
-                  . Pokud používáte webový e-mail v prohlížeči, můžete text rovnou zkopírovat.
+                  .{' '}
+                  {isMobile
+                    ? 'Pokud se e-mailová aplikace neotevřela automaticky, použijte tlačítko níže nebo text zkopírujte.'
+                    : 'Na počítači jsme vám rovnou otevřeli webový Gmail. Pokud používáte jinou schránku, otevřete výchozí e-mailový program nebo text zkopírujte.'}
                 </p>
                 <div className="flex flex-wrap items-center gap-3 pt-1">
                   <a
-                    href={contactConfirmed.mailtoHref}
+                    href={isMobile ? contactConfirmed.mailtoHref : contactConfirmed.gmailHref}
+                    target={isMobile ? undefined : '_blank'}
+                    rel={isMobile ? undefined : 'noopener noreferrer'}
                     className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-semibold text-white bg-blue-700 hover:bg-blue-800 rounded-lg transition-colors"
                   >
                     <Mail className="w-4 h-4 shrink-0" />
-                    <span>Otevřít e-mail pro {STUDIO_CONTACT.email}</span>
+                    <span>
+                      {isMobile
+                        ? `Otevřít e-mail pro ${STUDIO_CONTACT.email}`
+                        : 'Otevřít v Gmailu (web)'}
+                    </span>
                   </a>
+                  {!isMobile && (
+                    <a
+                      href={contactConfirmed.mailtoHref}
+                      className="inline-flex items-center gap-1.5 px-4 py-2.5 text-sm font-medium text-slate-800 bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors"
+                    >
+                      <span>Jiný e-mailový program</span>
+                    </a>
+                  )}
                   <button
                     type="button"
                     onClick={() => handleCopyText(contactConfirmed.plainText, 'contact')}
@@ -515,10 +581,12 @@ export const BookingAndContactSection: React.FC<BookingAndContactSectionProps> =
                     Odeslat poptávku na {STUDIO_CONTACT.email}
                   </button>
                   <a
-                    href={liveContactMailtoHref}
+                    href={isMobile ? liveContactLinks.mailtoHref : liveContactLinks.gmailHref}
+                    target={isMobile ? undefined : '_blank'}
+                    rel={isMobile ? undefined : 'noopener noreferrer'}
                     className="text-xs font-medium text-slate-600 hover:text-slate-900 underline underline-offset-4"
                   >
-                    Přímý odkaz: {STUDIO_CONTACT.email}
+                    {isMobile ? `Přímý odkaz: ${STUDIO_CONTACT.email}` : `Otevřít rovnou v Gmailu (${STUDIO_CONTACT.email})`}
                   </a>
                 </div>
               </form>

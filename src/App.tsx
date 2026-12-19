@@ -183,13 +183,13 @@ export default function App() {
             <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
               <div className="lg:col-span-6 min-w-0 flex flex-col justify-center space-y-5 sm:space-y-6">
                 <p className="text-sm font-medium text-blue-700">
-                  Praha &amp; celá ČR · Weby, systémy a hry na míru od roku 2016
+                  Praha &amp; celá ČR · Tým tvůrců webů, systémů a her od roku 2016
                 </p>
                 <h1 className="text-3xl sm:text-4xl lg:text-5xl font-display font-bold tracking-tight text-slate-950 leading-[1.12] text-balance break-words">
                   Weby, formuláře, školení a firemní hry na míru pro váš byznys
                 </h1>
                 <p className="text-base lg:text-lg text-slate-600 leading-relaxed max-w-xl">
-                  Tvořím moderní internetové prezentace, interaktivní kalkulačky, rezervační a
+                  Tvoříme moderní internetové prezentace, interaktivní kalkulačky, rezervační a
                   redakční systémy pro realitní makléře, účetní, developery i lokální firmy. Včetně
                   školení správy obsahu a jednoduchých firemních her na klíč.
                 </p>
@@ -207,7 +207,7 @@ export default function App() {
                     href="#realizace"
                     className="inline-flex items-center gap-1.5 px-3 sm:px-4 py-3 text-sm font-semibold text-slate-800 hover:text-blue-700 transition-colors whitespace-nowrap"
                   >
-                    Prohlédnout 10 realizací
+                    Prohlédnout vybrané realizace
                   </a>
                 </div>
               </div>
@@ -217,7 +217,7 @@ export default function App() {
                   {!heroImgError ? (
                     <img
                       src={HERO_IMAGE}
-                      alt="Digitální studio NR WEB MEDIA v Praze při návrhu webových stránek a formulářů"
+                      alt="Tým tvůrců NR WEB MEDIA v Praze při návrhu webových stránek a formulářů"
                       referrerPolicy="no-referrer"
                       onError={() => setHeroImgError(true)}
                       className="w-full h-full object-cover"
@@ -246,7 +246,7 @@ export default function App() {
               </div>
               <div className="min-w-0">
                 <p className="text-xl sm:text-2xl lg:text-3xl font-display font-bold text-slate-950 tabular-nums">
-                  10 projektů
+                  25+ projektů
                 </p>
                 <p className="text-sm text-slate-600 mt-1">
                   Ověřené realizace od realit a účetnictví po gastro
@@ -262,11 +262,37 @@ export default function App() {
               </div>
               <div className="min-w-0">
                 <p className="text-xl sm:text-2xl lg:text-3xl font-display font-bold text-slate-950 tabular-nums">
-                  100 % samostatnost
+                  100 % správa
                 </p>
                 <p className="text-sm text-slate-600 mt-1">
-                  Součástí dodání je individuální zaškolení správy
+                  O všechno se postaráme. Jeden projekt, jedna platba, doživotní správa od našeho týmu.
                 </p>
+              </div>
+            </div>
+
+            {/* Fair monthly payment guarantee strip */}
+            <div className="mt-8 bg-slate-50 border border-slate-200 rounded-xl p-5 sm:p-6">
+              <div className="grid lg:grid-cols-12 gap-4 lg:gap-8 items-start">
+                <div className="lg:col-span-4 min-w-0">
+                  <p className="text-xs font-semibold text-blue-700">
+                    Férové podmínky spolupráce
+                  </p>
+                  <h2 className="text-base sm:text-lg font-display font-bold text-slate-950 mt-1 leading-snug">
+                    Měsíční platby zpětně, bez záloh a bez závazků
+                  </h2>
+                </div>
+                <div className="lg:col-span-8 min-w-0 text-sm text-slate-700 leading-relaxed space-y-2">
+                  <p>
+                    Za objednané služby platíte měsíčně — vždy až zpětně za měsíc, kdy jste je
+                    skutečně využívali. <strong className="text-slate-950">Nikdy žádné platby dopředu.</strong>{' '}
+                    Pokud se kdykoli rozhodnete přejít k jiným tvůrcům nebo programátorům, máte
+                    nárok ještě na jeden měsíc bezplatného užívání.
+                  </p>
+                  <p>
+                    Potom stačí daný měsíc jednoduše neuhradit a spolupráce tím končí.{' '}
+                    <strong className="text-slate-950">Platíte pouze za to, co doopravdy dostanete.</strong>
+                  </p>
+                </div>
               </div>
             </div>
           </div>
@@ -372,7 +398,7 @@ export default function App() {
             {/* Complete 6-service matrix from nrwebmedia.cz */}
             <div className="pt-4 border-t border-slate-200">
               <div className="max-w-3xl">
-                <p className="text-sm font-medium text-blue-700">Co pro vás mohu vytvořit</p>
+                <p className="text-sm font-medium text-blue-700">Co pro vás můžeme vytvořit</p>
                 <h2 className="text-2xl lg:text-3xl font-display font-bold tracking-tight text-slate-900 mt-2 text-balance">
                   Od statické vizitky po redakční systémy, formuláře a správu sítí
                 </h2>
@@ -432,8 +458,7 @@ export default function App() {
                   Kompletní přehled realizovaných webů, systémů a her
                 </h2>
                 <p className="text-base text-slate-600 mt-3 leading-relaxed">
-                  Všechny projekty ze zadání i z přehledu nrwebmedia.cz na jednom místě — včetně
-                  náhledů, popisů funkcí a přímých odkazů na funkční weby.
+                  Některé realizované projekty v přehledném seznamu.
                 </p>
               </div>
             </div>
@@ -521,7 +546,7 @@ export default function App() {
             <div className="max-w-2xl">
               <p className="text-sm font-medium text-blue-700">Reference klientů</p>
               <h2 className="text-2xl sm:text-3xl lg:text-4xl font-display font-bold tracking-tight text-slate-900 mt-2 text-balance">
-                Zkušenosti lidí, kterým weby a systémy denně přivádějí klienty
+                Zkušenosti klientů, kterým naše weby a systémy denně přivádějí zakázky
               </h2>
             </div>
 

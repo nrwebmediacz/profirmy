@@ -53,7 +53,7 @@ export const GamesAndTrainingSection: React.FC<GamesAndTrainingSectionProps> = (
               Jednoduché hry a školicí testy, které prodávají vaši značku i učí tým
             </h2>
             <p className="text-base text-slate-300 leading-relaxed max-w-xl">
-              Kromě webů a formulářů vytvářím jednoduché webové hry na klíč a interaktivní školicí
+              Kromě webů a formulářů vytváříme jednoduché webové hry na klíč a interaktivní školicí
               akademie. Firmy je využívají jako originální benefit pro zaměstnance, zábavné
               zaškolení nováčků nebo jako hravou součást prodeje, která přirozeně šíří povědomí
               o značce mezi zákazníky.
